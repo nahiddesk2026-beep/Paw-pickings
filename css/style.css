@@ -1,0 +1,3456 @@
+/* ==========================================================================
+   Paw Pickings — MAIN STYLESHEET
+   Mobile-first, fully responsive (320px to 1920px), zero frameworks needed.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. CHANGE COLORS, FONTS, RADIUS & BANNER IMAGE HERE
+   Edit the values below to customize the look of the entire website at once.
+   -------------------------------------------------------------------------- */
+:root {
+  /* Brand Colors */
+  --color-primary: #1F4FE0;          /* Main brand blue */
+  --color-primary-dark: #1539A8;     /* Darker blue for hover states */
+  --color-primary-soft: #EBF1FD;     /* Soft tint for icons & active chips */
+  --color-yellow: #FFD21F;           /* Bright yellow CTA button */
+  --color-yellow-hover: #F2C000;     /* Yellow button hover */
+  --color-green: #15803D;            /* "Top Pick" badge green */
+
+  /* Neutral Colors */
+  --color-bg: #F2F5FC;               /* Light blue-gray page background */
+  --color-surface: #FFFFFF;          /* Card & panel white background */
+  --color-text: #111827;             /* Main dark text */
+  --color-text-muted: #526077;       /* Secondary gray-blue text */
+  --color-border: #DCE4F2;           /* Soft card & input border */
+
+  /* Typography */
+  --font-main: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Border Radius */
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Shadows */
+  --shadow-card: 0 6px 20px rgba(17, 38, 96, 0.07);
+  --shadow-card-hover: 0 12px 28px rgba(31, 79, 224, 0.14);
+  --shadow-sheet: 0 -10px 35px rgba(10, 22, 58, 0.22);
+
+  /* CHANGE BANNER IMAGE HERE (relative to css/style.css) */
+    --hero-banner: url('../images/banner/hero-banner.webp');
+}
+
+/* --------------------------------------------------------------------------
+   2. RESET & BASE TYPOGRAPHY
+   -------------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  overflow-x: hidden;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  font-size: 16px;
+  line-height: 1.6;
+  color: var(--color-text);
+  background-color: var(--color-bg);
+  overflow-x: hidden;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-yellow);
+  outline-offset: 2px;
+}
+
+.container {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 16px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   3. TOP HERO SECTION, HEADER ROW & NAVIGATION BAR
+   -------------------------------------------------------------------------- */
+.hero-banner {
+  position: relative;
+  background-color: #0E2363;
+   background-image:
+    linear-gradient(95deg, rgba(10, 26, 76, 0.92) 0%, rgba(15, 39, 110, 0.78) 48%, rgba(15, 39, 110, 0.30) 100%),
+    linear-gradient(90deg, #0E2363 0%, rgba(14, 35, 99, 0) 62%),
+    var(--hero-banner);
+  background-repeat: no-repeat;
+  background-size: 100% 100%, max(60%, 980px) 100%, max(60%, 980px) auto;
+  background-position: 0 0, right top, right top;
+  color: #FFFFFF;
+  padding-bottom: 42px;
+}
+
+.hero-banner--compact {
+  padding-bottom: 28px;
+}
+/* ---- Banner: সব device এ face যেন দেখা যায় ---- */
+
+/* Desktop / Laptop: screen width অনুযায়ী hero এর height বাড়বে */
+/* Tablet ও Mobile: image পুরো hero জুড়ে, face ডান দিকে focus */
+@media (max-width: 900px) {
+  .hero-banner {
+    background-size: 100% 100%, 0 0, cover;
+    background-position: 0 0, 0 0, 75% 10%;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-banner {
+    background-position: 0 0, 0 0, 80% 10%;
+  }
+}
+
+/* Header row (Logo + Brand on left, Hamburger on right on mobile) */
+.site-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 0 12px;
+}
+
+.brand-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.brand-logo {
+  width: 48px;
+  height: 48px;
+  border-radius: 12px;
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  animation: logo-glow-zoom 5s ease-in-out 1.5s infinite;
+}
+
+/* প্রতি ৫ সেকেন্ডে একবার: লোগো একটু বড় হবে আর চারপাশে নীল আভা জ্বলে উঠবে (১ সেকেন্ড), বাকি সময় স্থির */
+@keyframes logo-glow-zoom {
+  0%, 20%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+  10% {
+    transform: scale(1.15);
+    box-shadow: 0 0 0 4px rgba(119, 167, 255, 0.55), 0 0 18px rgba(119, 167, 255, 0.8);
+  }
+}
+
+/* যাদের ফোনে "reduce motion" অন আছে, তাদের জন্য অ্যানিমেশন বন্ধ */
+@media (prefers-reduced-motion: reduce) {
+  .brand-logo { animation: none; }
+}
+
+.brand-text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.brand-name {
+  font-size: clamp(1.15rem, 2.5vw, 1.45rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: #FFFFFF;
+}
+
+.brand-accent {
+  color: #77A7FF; /* High-contrast blue accent for "Paw" on dark banner */
+}
+
+.brand-tagline {
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.86);
+  letter-spacing: 0.04em;
+}
+
+/* Mobile hamburger button (minimum 44x44px tap target) */
+.menu-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: 12px;
+  background: rgba(15, 39, 110, 0.72);
+  color: #FFFFFF;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.menu-toggle:hover {
+  background: rgba(31, 79, 224, 0.85);
+}
+
+/* Menu Bar (Mobile dropdown by default; single horizontal row above 900px) */
+.main-nav {
+  display: none;
+  background: rgba(12, 31, 88, 0.94);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: var(--radius-md);
+  padding: 12px;
+  margin-bottom: 18px;
+}
+
+.main-nav.is-open {
+  display: block;
+}
+
+.nav-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.nav-item {
+  position: relative;
+}
+
+.nav-link,
+.dropdown-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 44px;
+  padding: 8px 14px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #FFFFFF;
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.18s ease, color 0.18s ease;
+}
+
+.nav-link:hover,
+.dropdown-trigger:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.nav-link.is-active,
+.dropdown-trigger.is-active {
+  background: rgba(119, 167, 255, 0.24);
+  color: #FFD21F;
+  font-weight: 600;
+}
+
+.dropdown-arrow {
+  font-size: 0.75rem;
+  margin-left: 6px;
+  transition: transform 0.2s ease;
+}
+
+.nav-item.is-expanded .dropdown-arrow {
+  transform: rotate(180deg);
+}
+
+/* Dropdown sub-menu */
+.dropdown-menu {
+  display: none;
+  list-style: none;
+  margin: 4px 0 6px 12px;
+  padding: 6px;
+  border-left: 2px solid rgba(255, 210, 31, 0.55);
+}
+
+.nav-item.is-expanded .dropdown-menu {
+  display: block;
+}
+
+.dropdown-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  color: rgba(255, 255, 255, 0.92);
+  transition: background-color 0.15s ease;
+}
+
+.dropdown-menu a:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFD21F;
+}
+
+/* Subscribe yellow button inside menu */
+.nav-subscribe-item {
+  margin-top: 8px;
+}
+
+.btn-nav-subscribe {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 18px;
+  border-radius: var(--radius-pill);
+  background: var(--color-yellow);
+  color: #111827;
+  font-size: 0.92rem;
+  font-weight: 700;
+  white-space: nowrap;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-nav-subscribe:hover {
+  background: var(--color-yellow-hover);
+  transform: translateY(-1px);
+}
+
+/* Hero Headline & Primary CTA */
+.hero-content {
+  padding-top: 12px;
+  max-width: 580px;
+}
+
+.hero-title {
+  margin: 0 0 10px;
+  font-size: clamp(1.75rem, 4.2vw, 2.85rem);
+  font-weight: 700;
+  line-height: 1.15;
+  text-wrap: balance;
+  color: #FFFFFF;
+}
+
+.hero-subtitle {
+  margin: 0 0 20px;
+  font-size: clamp(0.95rem, 1.8vw, 1.1rem);
+  color: rgba(255, 255, 255, 0.9);
+  max-width: 50ch;
+}
+
+.btn-yellow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 12px 26px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background-color: var(--color-yellow);
+  color: #111827;
+  font-size: 0.98rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-yellow:hover {
+  background-color: var(--color-yellow-hover);
+  transform: translateY(-1px);
+}
+
+/* --------------------------------------------------------------------------
+   4. SEARCH BAR DIRECTLY BELOW BANNER
+   -------------------------------------------------------------------------- */
+.search-section {
+  margin-top: -22px;
+  position: relative;
+  z-index: 10;
+  padding-bottom: 12px;
+}
+
+.search-form {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--color-surface);
+  padding: 7px;
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card);
+  border: 1px solid var(--color-border);
+}
+
+.search-input {
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  padding: 0 14px;
+  border: 0;
+  background: transparent;
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.search-input:focus {
+  outline: none;
+}
+
+.search-input::placeholder {
+  color: #6B7280;
+}
+
+.search-btn {
+  height: 44px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-size: 0.92rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease;
+}
+
+.search-btn:hover {
+  background: var(--color-primary-dark);
+}
+
+.search-status {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.search-clear-btn {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-primary);
+  border-radius: var(--radius-pill);
+  padding: 6px 14px;
+  min-height: 36px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   5. SECTIONS, HEADINGS & FILTER TABS
+   -------------------------------------------------------------------------- */
+.page-section {
+  padding: 24px 0 36px;
+}
+
+.section-title {
+  margin: 0;
+  font-size: clamp(1.2rem, 2.8vw, 1.65rem);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--color-text);
+}
+
+.filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.filter-btn {
+  min-height: 40px;
+  padding: 8px 16px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+}
+
+.filter-btn:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.filter-btn.is-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #FFFFFF;
+}
+
+.use-filter-bar {
+  margin-top: -6px;
+}
+
+.use-filter-bar .filter-btn {
+  min-height: 36px;
+  font-size: 0.82rem;
+}
+/* --------------------------------------------------------------------------
+   6. PRODUCT GRID & PRODUCT CARDS (2 cols on mobile, 3 tablet, 4 desktop)
+   -------------------------------------------------------------------------- */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.product-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: #F4F7FD;
+  overflow: hidden;
+}
+
+.product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-fallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px;
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-primary);
+  background: linear-gradient(135deg, #EBF1FD 0%, #DCE7FA 100%);
+}
+
+.badge-top-pick {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-green);
+  color: #FFFFFF;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.product-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 12px;
+  gap: 8px;
+}
+
+.product-title {
+  margin: 0;
+  font-size: clamp(0.86rem, 1.6vw, 0.98rem);
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--color-text);
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.btn-amazon {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 42px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-size: clamp(0.76rem, 1.4vw, 0.88rem);
+  font-weight: 600;
+  text-align: center;
+  transition: background-color 0.2s ease;
+}
+
+.btn-amazon:hover {
+  background: var(--color-primary-dark);
+}
+
+.empty-state {
+  grid-column: 1 / -1;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  padding: 32px 20px;
+  text-align: center;
+  box-shadow: var(--shadow-card);
+}
+
+/* --------------------------------------------------------------------------
+   7. SUBSCRIBE SECTION
+   -------------------------------------------------------------------------- */
+.subscribe-card {
+  background: linear-gradient(135deg, #1F4FE0 0%, #14359E 100%);
+  color: #FFFFFF;
+  border-radius: var(--radius-lg);
+  padding: 28px 20px;
+  box-shadow: var(--shadow-card);
+  text-align: center;
+}
+
+.subscribe-title {
+  margin: 0 0 8px;
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-weight: 700;
+}
+
+.subscribe-subtitle {
+  margin: 0 auto 20px;
+  max-width: 52ch;
+  font-size: 0.94rem;
+  color: rgba(255, 255, 255, 0.88);
+}
+
+.subscribe-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+.subscribe-input {
+  width: 100%;
+  height: 48px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  font-size: 0.95rem;
+  color: var(--color-text);
+}
+
+.subscribe-message {
+  margin: 12px 0 0;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #FFD21F;
+  min-height: 1.4em;
+}
+
+/* --------------------------------------------------------------------------
+   8. REVIEWS ROUNDUP, PET CARE GUIDES, ABOUT, CONTACT & LEGAL PAGES
+   -------------------------------------------------------------------------- */
+.content-card {
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: 22px 18px;
+  box-shadow: var(--shadow-card);
+  margin-bottom: 24px;
+}
+
+.content-card h2,
+.content-card h3 {
+  margin-top: 0;
+  color: var(--color-text);
+}
+.two-col-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 16px;
+}
+
+.pros-box,
+.cons-box {
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  padding: 18px;
+}
+
+.pros-box h3 {
+  color: var(--color-green);
+}
+
+.cons-box h3 {
+  color: #B45309;
+}
+
+.clean-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/* FAQ Accordion */
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.faq-item {
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+}
+
+.faq-question {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 16px;
+  border: 0;
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  cursor: pointer;
+}
+
+.faq-answer {
+  display: none;
+  padding: 0 16px 14px;
+  font-size: 0.92rem;
+  color: var(--color-text-muted);
+}
+
+.faq-item.is-open .faq-answer {
+  display: block;
+}
+
+/* Pet Care Guide Cards */
+.guides-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 18px;
+}
+
+.guide-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--color-surface);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  overflow: hidden;
+}
+
+.guide-thumb {
+  aspect-ratio: 4 / 3;
+  background: #EBF1FD;
+  overflow: hidden;
+}
+
+.guide-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.guide-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 18px;
+  gap: 10px;
+}
+
+.guide-meta {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.guide-title {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.guide-excerpt {
+  margin: 0;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.btn-outline {
+  margin-top: auto;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 2px solid var(--color-primary);
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: var(--color-primary);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.btn-outline:hover {
+  background: var(--color-primary);
+  color: #FFFFFF;
+}
+
+/* Contact Form */
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-label {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.form-control {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  color: var(--color-text);
+  background: #FFFFFF;
+}
+
+.form-control:focus {
+  outline: 2px solid var(--color-primary);
+  border-color: var(--color-primary);
+}
+
+/* --------------------------------------------------------------------------
+   9. AMAZON DISCLOSURE LINE & BOTTOM 3-DOT SLIDE-UP FOOTER PANEL
+   -------------------------------------------------------------------------- */
+.disclosure-strip {
+  padding: 16px 16px 86px; /* Space at bottom so 3-dot button never overlaps text */
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+.fab-more {
+  position: fixed;
+  bottom: 18px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 90;
+  width: 50px;
+  height: 50px;
+  border: 0;
+  border-radius: 50%;
+  background: var(--color-primary);
+  color: #FFFFFF;
+  font-size: 1.5rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 8px 24px rgba(17, 38, 96, 0.28);
+  cursor: pointer;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.fab-more:hover {
+  background: var(--color-primary-dark);
+  transform: translateX(-50%) scale(1.06);
+}
+
+.sheet-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(10, 22, 58, 0.56);
+  opacity: 0;
+  visibility: hidden;
+    transition: opacity 0.4s ease, visibility 0.4s ease;
+}
+
+.sheet-overlay.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.bottom-sheet {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 110;
+  max-width: 720px;
+  margin: 0 auto;
+  max-height: 85vh;
+  overflow-y: auto;
+  background: var(--color-surface);
+  border-radius: 24px 24px 0 0;
+  padding: 14px 20px 28px;
+  box-shadow: var(--shadow-sheet);
+    transform: translateY(105%);
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.5s;
+  visibility: hidden;
+  overscroll-behavior: contain;
+  will-change: transform;
+}
+
+.bottom-sheet.is-open {
+  transform: translateY(0);
+  visibility: visible;
+}
+
+.sheet-handle {
+  width: 44px;
+  height: 5px;
+  border-radius: var(--radius-pill);
+  background: #CBD5E1;
+  margin: 0 auto 12px;
+}
+
+.sheet-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.sheet-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.sheet-brand-accent {
+  color: var(--color-primary);
+}
+
+.sheet-close {
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-bg);
+  color: var(--color-text);
+  font-size: 1.2rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.sheet-about {
+  background: var(--color-bg);
+  border-radius: var(--radius-md);
+  padding: 16px;
+  margin-bottom: 18px;
+}
+
+.sheet-about h2 {
+  margin: 0 0 6px;
+  font-size: 1.05rem;
+}
+
+.sheet-about p {
+  margin: 0 0 12px;
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.sheet-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px 18px;
+  padding-top: 12px;
+  border-top: 1px solid var(--color-border);
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--color-primary);
+}
+
+.sheet-links a:hover {
+  text-decoration: underline;
+}
+
+.sheet-copyright {
+  margin: 14px 0 0;
+  text-align: center;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}
+
+/* Guide Reader Modal */
+.guide-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 120;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(10, 22, 58, 0.62);
+}
+
+.guide-modal.is-open {
+  display: flex;
+}
+
+.guide-modal-card {
+  width: 100%;
+  max-width: 640px;
+  max-height: 86vh;
+  overflow-y: auto;
+  background: var(--color-surface);
+  border-radius: var(--radius-lg);
+  padding: 24px 20px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+}
+
+/* --------------------------------------------------------------------------
+   10. TABLET & DESKTOP BREAKPOINTS
+   -------------------------------------------------------------------------- */
+@media (min-width: 640px) {
+  .container {
+    padding: 0 24px;
+  }
+
+  .product-grid {
+    gap: 18px;
+  }
+
+  .guides-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .two-col-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .subscribe-form {
+    flex-direction: row;
+    background: #FFFFFF;
+    padding: 6px;
+    border-radius: var(--radius-pill);
+  }
+
+  .subscribe-input {
+    height: 44px;
+  }
+}
+
+@media (min-width: 768px) {
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .content-card {
+    padding: 28px;
+  }
+}
+
+/* Desktop Navigation Bar (above 900px: single horizontal row on banner) */
+@media (min-width: 901px) {
+  .menu-toggle {
+    display: none;
+  }
+
+  .main-nav {
+    display: block;
+    background: rgba(12, 31, 88, 0.72);
+    border-radius: var(--radius-pill);
+    padding: 6px 10px;
+    margin-bottom: 28px;
+  }
+
+  .nav-list {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 4px;
+  }
+
+  .nav-link,
+  .dropdown-trigger {
+    width: auto;
+    min-height: 40px;
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    white-space: nowrap;
+  }
+
+  .dropdown-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    z-index: 60;
+    min-width: 230px;
+    margin: 0;
+    padding: 8px;
+    border: 1px solid var(--color-border);
+    border-left: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    box-shadow: var(--shadow-card-hover);
+  }
+
+  .dropdown-menu a {
+    color: var(--color-text);
+  }
+
+  .dropdown-menu a:hover {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+  }
+
+  /* Open dropdown on desktop hover as well as click */
+  .nav-item-dropdown:hover .dropdown-menu {
+    display: block;
+  }
+
+  .nav-subscribe-item {
+    margin-top: 0;
+    margin-left: auto;
+  }
+
+  .btn-nav-subscribe {
+    min-height: 40px;
+    padding: 8px 18px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 20px;
+  }
+
+  .guides-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+/* --------------------------------------------------------------------------
+   11. PRODUCT CARD "VIEW DETAILS" DROPDOWN
+   -------------------------------------------------------------------------- */
+.details-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  width: 100%;
+  min-height: 40px;
+  padding: 7px 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-primary-soft);
+  color: var(--color-primary-dark);
+  font-size: clamp(0.75rem, 1.35vw, 0.85rem);
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.details-toggle:hover {
+  background: #DCE6FB;
+  border-color: var(--color-primary);
+}
+
+.details-arrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  line-height: 1;
+  transition: transform 0.22s ease;
+}
+
+.details-toggle[aria-expanded="true"] .details-arrow {
+  transform: rotate(180deg);
+}
+
+.details-panel {
+  margin-top: 4px;
+  padding: 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-bg);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  color: var(--color-text-muted);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  animation: detailsSlideDown 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.details-panel[hidden] {
+  display: none;
+}
+
+.details-block + .details-block {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--color-border);
+}
+
+.details-block strong {
+  display: block;
+  color: var(--color-text);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 2px;
+}
+
+.details-block p {
+  margin: 0;
+}
+
+.details-list {
+  margin: 4px 0 0;
+  padding-left: 16px;
+}
+
+.details-list li + li {
+  margin-top: 3px;
+}
+
+.details-list--pros li::marker {
+  color: var(--color-green);
+}
+
+.details-list--cons li::marker {
+  color: #B45309;
+}
+
+@keyframes detailsSlideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   12. PRODUCT CARD MEDIA SLIDER & VIDEO PLAYER
+   -------------------------------------------------------------------------- */
+.product-media .badge-top-pick {
+  z-index: 3;
+}
+
+.media-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.media-track::-webkit-scrollbar {
+  display: none;
+}
+
+.media-slide {
+  flex: 0 0 100%;
+  width: 100%;
+  height: 100%;
+  scroll-snap-align: center;
+  position: relative;
+}
+
+.media-slide img,
+.media-slide video,
+.media-slide iframe {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 0;
+  display: block;
+}
+
+.media-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.88);
+  color: #1F4FE0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  transition: background-color 0.18s ease;
+}
+
+.media-arrow:hover {
+  background: #FFFFFF;
+}
+
+.media-prev {
+  left: 8px;
+}
+
+.media-next {
+  right: 8px;
+}
+
+.media-dots {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 7px;
+  border-radius: 999px;
+  background: rgba(17, 24, 39, 0.25);
+  z-index: 2;
+}
+
+.media-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.72);
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.media-dot.active {
+  background: #1F4FE0;
+  transform: scale(1.15);
+}
+
+.video-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 54px;
+  height: 54px;
+  border: 2px solid #FFFFFF;
+  border-radius: 50%;
+  background: rgba(31, 79, 224, 0.9);
+  color: #FFFFFF;
+  font-size: 1.2rem;
+  line-height: 1;
+  padding-left: 3px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 2;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.video-play-btn:hover {
+  background: #1F4FE0;
+  transform: translate(-50%, -50%) scale(1.06);
+}
+
+/* --------------------------------------------------------------------------
+   13. PRODUCT IMAGE LIGHTBOX (MOBILE & DESKTOP)
+   -------------------------------------------------------------------------- */
+.lightbox {
+  position: fixed; top: 0; right: 0; bottom: 0; left: 0;
+  height: 100vh; height: 100dvh;
+  display: none; align-items: center; justify-content: center;
+  background: rgba(0,0,0,0.92);
+  z-index: 10000;
+  box-sizing: border-box;
+  padding: calc(12px + env(safe-area-inset-top, 0px)) calc(12px + env(safe-area-inset-right, 0px)) calc(44px + env(safe-area-inset-bottom, 0px)) calc(12px + env(safe-area-inset-left, 0px));
+  overscroll-behavior: contain;
+  touch-action: pan-y pinch-zoom;
+}
+.lightbox.open { display: flex; animation: lbFade 0.18s ease; }
+@keyframes lbFade { from { opacity: 0; } to { opacity: 1; } }
+.lightbox-img {
+  max-width: 100%; max-height: 100%;
+  object-fit: contain; border-radius: 8px;
+  touch-action: pan-y pinch-zoom;
+  -webkit-user-select: none; user-select: none;
+}
+.lightbox-close, .lightbox-nav {
+  position: absolute; width: 44px; height: 44px;
+  border: 0; border-radius: 50%;
+  background: rgba(255,255,255,0.18); color: #fff;
+  font-size: 1.8rem; line-height: 1; cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+}
+.lightbox-close { top: calc(14px + env(safe-area-inset-top, 0px)); right: calc(14px + env(safe-area-inset-right, 0px)); z-index: 2; }
+.lightbox-nav { top: 50%; transform: translateY(-50%); z-index: 2; }
+.lightbox-prev { left: calc(10px + env(safe-area-inset-left, 0px)); }
+.lightbox-next { right: calc(10px + env(safe-area-inset-right, 0px)); }
+.lightbox.single .lightbox-nav { display: none; }
+.lightbox-count {
+  position: absolute; left: 0; right: 0;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  text-align: center; color: #fff; font-size: 0.9rem;
+  text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+}
+.lightbox button:focus-visible { outline: 2px solid #FFD21F; outline-offset: 2px; }
+body.lightbox-open { overflow: hidden; }
+.lightbox, .media-arrow, .video-play-btn, .lightbox-nav, .lightbox-close { -webkit-tap-highlight-color: transparent; }
+
+@media (hover: hover) and (pointer: fine) {
+  .media-slide:not(.media-video) img { cursor: zoom-in; }
+  .lightbox-close:hover, .lightbox-nav:hover { background: rgba(255,255,255,0.32); }
+}
+@media (pointer: coarse) {
+  .media-arrow { width: 40px; height: 40px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .lightbox.open { animation: none; }
+}
+
+/* --------------------------------------------------------------------------
+   14. VIDEO PLAYING STATE (NAV STRIP BELOW VIDEO)
+   -------------------------------------------------------------------------- */
+.product-media.is-playing { background: #0B0F1A; }
+.product-media.is-playing .badge-top-pick { display: none; }
+.product-media.is-playing.has-nav .media-track { height: calc(100% - 44px); }
+.product-media.is-playing.has-nav .media-arrow {
+  top: auto; bottom: 3px; transform: none;
+  width: 38px; height: 38px;
+}
+.product-media.is-playing.has-nav .media-prev { left: 10px; }
+.product-media.is-playing.has-nav .media-next { right: 10px; }
+.product-media.is-playing.has-nav .media-dots { bottom: 18px; }
+.product-media.is-playing.has-nav .media-dot { background: rgba(255,255,255,0.45); }
+.product-media.is-playing.has-nav .media-dot.active { background: #FFD21F; }
+
+/* Hide the card arrows (dots stay). Lightbox arrows (.lightbox-nav) are NOT affected. */
+.product-media .media-arrow { display: none !important; }
+
+/* Bigger invisible tap area for dots (visual size unchanged) */
+.media-dot { position: relative; cursor: pointer; }
+.media-dot::before { content: ""; position: absolute; top: -10px; bottom: -10px; left: -4px; right: -4px; }
+
+/* --------------------------------------------------------------------------
+   15. PRODUCT SHARE BUTTON, TOAST & LANDING HIGHLIGHT
+   -------------------------------------------------------------------------- */
+.share-btn {
+  position: absolute; top: 8px; right: 8px;
+  width: 34px; height: 34px; padding: 0;
+  border: 0; border-radius: 50%;
+  background: rgba(255,255,255,0.92); color: #1F4FE0;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+  cursor: pointer; z-index: 3;
+  -webkit-tap-highlight-color: transparent;
+}
+.share-btn::before { content: ""; position: absolute; top: -6px; bottom: -6px; left: -6px; right: -6px; }
+.share-btn svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.share-btn:focus-visible { outline: 2px solid #FFD21F; outline-offset: 2px; }
+.product-media.is-playing .share-btn { display: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  .share-btn:hover { background: #fff; }
+}
+
+.share-toast {
+  position: fixed; top: calc(16px + env(safe-area-inset-top, 0px)); left: 50%;
+  transform: translate(-50%, -12px);
+  max-width: 90vw; padding: 10px 16px;
+  background: #111827; color: #fff; font-size: 0.9rem; line-height: 1.3;
+  border-radius: 999px; box-shadow: 0 6px 18px rgba(0,0,0,0.3);
+  opacity: 0; pointer-events: none; z-index: 10001;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+.share-toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+.product-card.share-highlight { animation: shareGlow 2.4s ease; }
+@keyframes shareGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255,210,31,0); }
+  20%, 70% { box-shadow: 0 0 0 4px #FFD21F, 0 8px 24px rgba(31,79,224,0.25); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .product-card.share-highlight { animation: none; box-shadow: 0 0 0 4px #FFD21F; }
+  .share-toast { transition: none; }
+}
+
+/* ===== Social icons in the three-dot panel ===== */
+.sheet-social {
+  margin: 14px 0 10px;
+  text-align: center;
+}
+.sheet-social-title {
+  margin: 0 0 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--color-text-muted);
+}
+.sheet-social-list {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+.social-link {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: #F3F6FD;
+  color: var(--color-text);
+  border: 1px solid rgba(31, 79, 224, 0.14);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+.social-link:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+  background: var(--color-primary);
+  color: #fff;
+  border-color: var(--color-primary);
+}
+@media (hover: hover) and (pointer: fine) {
+  .social-link:hover {
+    background: var(--color-primary);
+    color: #fff;
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+  }
+}
+
+/* ===== Meet the Founder (Design B) ===== */
+/* Colors you can change are the --fb-* values on the next rule. */
+.content-card.founder-b {
+  --fb-dark: #0F2A8A;
+  --fb-blue: var(--color-primary, #1F4FE0);
+  --fb-accent: #FFD21F;
+  --fb-tile-bg: #F4F7FE;
+  --fb-tile-border: #E1E9FB;
+  padding: 0;
+  overflow: hidden;
+}
+.fb-grid { display: grid; grid-template-columns: 1fr; }
+.fb-head {
+  position: relative;
+  text-align: center;
+  padding: 26px 16px 52px;
+  background: linear-gradient(135deg, var(--fb-dark), var(--fb-blue));
+}
+.fb-ring {
+  width: 130px; height: 130px;
+  margin: 0 auto;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 5px solid #fff;
+  background: #E6EDFB;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+}
+.fb-ring img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.fb-badge {
+  position: absolute;
+  left: 50%; bottom: -14px;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: var(--fb-accent);
+  color: #111827;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  padding: 6px 18px;
+  border-radius: 999px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+.fb-body { padding: 30px 20px 22px; }
+.fb-body p { margin: 0 0 10px; font-size: 0.92rem; line-height: 1.6; }
+.content-card .fb-eyebrow { margin: 0 0 6px; font-size: 1.05rem; color: var(--color-text-muted); }
+.content-card .fb-greeting { margin: 0 0 10px; font-size: 1.2rem; line-height: 1.35; }
+.fb-name { color: var(--fb-blue); font-weight: 700; border-bottom: 3px solid var(--fb-accent); }
+.fb-sub { margin: 16px 0 10px; font-size: 0.95rem; color: var(--color-text); }
+.fb-tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.fb-tiles li {
+  display: flex; gap: 10px; align-items: flex-start;
+  background: var(--fb-tile-bg);
+  border: 1px solid var(--fb-tile-border);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-size: 0.88rem; line-height: 1.45;
+}
+.fb-tiles li::before {
+  content: "";
+  flex: 0 0 20px; height: 20px; margin-top: 1px;
+  border-radius: 50%;
+  background: var(--fb-blue) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E") center / 12px 12px no-repeat;
+}
+.fb-promise {
+  margin-top: 18px;
+  background: var(--fb-dark);
+  color: #fff;
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.fb-promise h4 { margin: 0 0 6px; font-size: 0.95rem; color: var(--fb-accent); }
+.fb-promise ul { margin: 0; padding-left: 18px; list-style: disc; display: grid; gap: 5px; font-size: 0.88rem; line-height: 1.5; }
+@media (min-width: 720px) {
+  .fb-grid { grid-template-columns: 260px 1fr; }
+  .fb-head { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 40px 16px; }
+  .fb-ring { width: 170px; height: 170px; margin: 0; }
+  .fb-badge { position: static; transform: none; }
+  .fb-body { padding: 26px 28px; }
+  .fb-tiles { grid-template-columns: 1fr 1fr; }
+}
+/* Dropdown menu কে search bar এর উপরে আনার fix */
+.main-nav {
+  position: relative;
+  z-index: 60;
+}
+/* Subscribe card-এর link এ underline */
+.subscribe-card a {
+  color: var(--color-yellow);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+/* লেখার ভিতরের link গুলো চোখে পড়ার জন্য (Terms, Privacy, About ইত্যাদি) */
+.content-card p a:not(.btn-yellow),
+.content-card li a:not(.btn-yellow) {
+  color: var(--color-primary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+
+.content-card p a:not(.btn-yellow):hover,
+.content-card li a:not(.btn-yellow):hover {
+  color: var(--color-primary-dark);
+}
+/* ===== banner heading: line-এর পর line ডান থেকে এসে বসবে, একবার glow করবে (৬ সেকেন্ড পর পর) ===== */
+.hero-banner {
+  overflow-x: clip;
+}
+
+/* heading-এর box-এর বাইরের অংশ কেটে দেওয়া থাকবে, তাই লেখা কখনো page-এর বাইরে বেরোবে না, page সরবে না */
+.hero-title--fly {
+  overflow: hidden;
+  padding: 16px 14px 18px;
+  margin: -16px -14px -8px;
+}
+
+.hero-title--fly .fly-line {
+  display: block;
+  color: #FFFFFF;
+  opacity: 0;
+  animation: flyInRight 6s ease-in-out infinite;
+}
+
+/* পরের line একটু পরে আসবে */
+.hero-title--fly .fly-line:nth-child(2) { animation-delay: 0.4s; }
+.hero-title--fly .fly-line:nth-child(3) { animation-delay: 0.8s; }
+
+@keyframes flyInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(110%);
+    text-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  }
+  14% {          /* উড়ে এসে বসে */
+    opacity: 1;
+    transform: translateX(0);
+    text-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  }
+  19% {          /* বসার পর একবার glow */
+    opacity: 1;
+    transform: translateX(0);
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.9), 0 0 16px rgba(119, 167, 255, 0.8);
+  }
+  30% {          /* glow নিভে যায় */
+    opacity: 1;
+    transform: translateX(0);
+    text-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  }
+  88% {          /* বসে থাকে */
+    opacity: 1;
+    transform: translateX(0);
+    text-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  }
+  100% {         /* নরমভাবে মিলিয়ে যায়, আবার শুরু */
+    opacity: 0;
+    transform: translateX(0);
+    text-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-title--fly .fly-line {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+/* ===== Brand name: shine (প্রতি ৬ সেকেন্ডে একবার) ===== */
+.brand-name {
+  position: relative;
+  overflow: hidden;
+  align-self: flex-start;
+}
+
+.brand-name::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 35%;
+  background: linear-gradient(100deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.6) 50%,
+    rgba(255, 255, 255, 0) 100%);
+  transform: translateX(-160%) skewX(-20deg);
+  animation: nameShine 6s ease-in-out 2s infinite;
+  pointer-events: none;
+}
+
+@keyframes nameShine {
+  0%        { transform: translateX(-160%) skewX(-20deg); }
+  22%, 100% { transform: translateX(420%) skewX(-20deg); }
+}
+
+/* ===== Tagline: Love • Care • Share একটার পর একটা আসবে, glow করবে, ৪ সেকেন্ড পর মিলাবে ===== */
+.brand-tagline .tag-word {
+  display: inline-block;
+  opacity: 0;
+  animation: tagWord 8s ease-in-out infinite;
+}
+
+.brand-tagline .tag-word:nth-child(2) { margin-left: 0.4em; animation-delay: 0.6s; }
+.brand-tagline .tag-word:nth-child(3) { margin-left: 0.4em; animation-delay: 1.2s; }
+
+@keyframes tagWord {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+    text-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  }
+  5% {            /* আসার সময় glow জ্বলে ওঠে */
+    opacity: 1;
+    transform: translateY(0);
+    text-shadow: 0 0 8px rgba(255, 255, 255, 0.95), 0 0 18px rgba(119, 167, 255, 0.9);
+  }
+  11% {           /* glow নিভে যায় */
+    opacity: 1;
+    transform: translateY(0);
+    text-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  }
+  62% {           /* প্রায় ৪ সেকেন্ড স্থির থাকে */
+    opacity: 1;
+    transform: translateY(0);
+    text-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  }
+  70%, 100% {     /* মিলিয়ে যায়, তারপর আবার শুরু */
+    opacity: 0;
+    transform: translateY(-6px);
+    text-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+/* যাদের ফোনে "reduce motion" অন আছে, তাদের জন্য সোজা দেখাবে */
+@media (prefers-reduced-motion: reduce) {
+  .brand-name::after { animation: none; display: none; }
+  .brand-tagline .tag-word { animation: none; opacity: 1; }
+}
+/* ===== Page খুললে banner-এর নিচের অংশ নিচ থেকে হালকা উঠে আসবে (সব page-এ, শুধু উপর-নিচে) ===== */
+@keyframes pageRise {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Explore Now button (index page-এ আছে) */
+.hero-content .btn-yellow {
+  animation: pageRise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.1s backwards;
+}
+
+/* Search bar */
+.search-section {
+  animation: pageRise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.25s backwards;
+}
+
+/* মূল লেখা ও product card */
+main {
+  animation: pageRise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.4s backwards;
+}
+
+/* Amazon disclosure লাইন */
+.disclosure-strip {
+  animation: pageRise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.55s backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-content .btn-yellow,
+  .search-section,
+  main,
+  .disclosure-strip {
+    animation: none;
+  }
+}
+/* page খোলার সময় scrollbar আসা-যাওয়া বন্ধ (body নিজে scroll box হবে না) */
+body {
+  overflow: clip;
+}
+/* Banner-ও নিচ থেকে হালকা উঠে আসবে (বাকি অংশের আগে, সবার আগে) */
+.hero-banner {
+  animation: pageRise 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0s backwards;
+}
+/* ===== তিন-ডট panel-এর animation (panel খুললে চলবে) ===== */
+
+/* ডান পাশ থেকে আসা লেখা panel-এর বাইরে বেরোলে কেটে দেবে */
+.bottom-sheet {
+  overflow-x: hidden;
+}
+
+/* ১. Logo: home page-এর logo-র মতো zoom হবে আর নীল আভায় জ্বলে উঠবে (প্রতি ৫ সেকেন্ডে) */
+.bottom-sheet.is-open .sheet-brand img {
+  border-radius: 8px;
+  animation: sheetLogoGlow 5s ease-in-out 0.6s infinite;
+}
+
+@keyframes sheetLogoGlow {
+  0%, 20%, 100% {
+    transform: scale(1);
+    filter: drop-shadow(0 0 0 rgba(31, 79, 224, 0));
+  }
+  10% {
+    transform: scale(1.2);
+    filter: drop-shadow(0 0 4px rgba(31, 79, 224, 0.85)) drop-shadow(0 0 10px rgba(31, 79, 224, 0.55));
+  }
+}
+
+/* ২. "Paw Pickings" ডান পাশ থেকে উড়ে এসে বসবে (panel খুললেই একবার) */
+.bottom-sheet.is-open .sheet-brand > span {
+  animation: sheetNameFly 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.3s backwards;
+}
+
+/* "Pickings" একটু পরে আলাদা করে উড়ে আসবে */
+.bottom-sheet.is-open .sheet-brand-accent {
+  display: inline-block;
+  animation: sheetNameFly 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) 0.8s backwards;
+}
+
+@keyframes sheetNameFly {
+  from { opacity: 0; transform: translateX(320px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ৩. Learn More button: একটু কাঁপবে আর হালকা zoom হবে (প্রতি ৪ সেকেন্ডে) */
+.bottom-sheet.is-open .sheet-about .btn-outline {
+  animation: learnMoreWiggle 4s ease-in-out 1.2s infinite;
+}
+
+@keyframes learnMoreWiggle {
+  0%, 62%, 100% { transform: scale(1) rotate(0deg); }
+  66% { transform: scale(1.06) rotate(-2.5deg); }
+  70% { transform: scale(1.06) rotate(2.5deg); }
+  74% { transform: scale(1.06) rotate(-2deg); }
+  78% { transform: scale(1.06) rotate(2deg); }
+  82% { transform: scale(1.04) rotate(0deg); }
+  88% { transform: scale(1) rotate(0deg); }
+}
+
+/* button-এ আঙুল বা mouse গেলে কাঁপা থামবে */
+.sheet-about .btn-outline:hover {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bottom-sheet.is-open .sheet-brand img,
+  .bottom-sheet.is-open .sheet-brand > span,
+  .bottom-sheet.is-open .sheet-brand-accent,
+  .bottom-sheet.is-open .sheet-about .btn-outline {
+    animation: none;
+  }
+}
+/* ===== Mobile menu বোতামে "Menu" লেখা + হালকা zoom animation ===== */
+.menu-toggle {
+  width: auto;
+  min-width: 44px;
+  padding: 0 14px;
+  gap: 8px;
+  font-size: 1.25rem;
+  line-height: 1;
+  border-color: rgba(255, 210, 31, 0.7);
+  animation: menuPulse 3s ease-in-out 1.5s infinite;
+}
+
+.menu-toggle::after {
+  content: "Menu";
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+@keyframes menuPulse {
+  0%, 55%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(255, 210, 31, 0);
+  }
+  70% {
+    transform: scale(1.1);
+    box-shadow: 0 0 0 0 rgba(255, 210, 31, 0.55);
+  }
+  90% {
+    transform: scale(1);
+    box-shadow: 0 0 0 12px rgba(255, 210, 31, 0);
+  }
+}
+
+/* menu খোলা থাকলে animation থামবে */
+.menu-toggle[aria-expanded="true"] {
+  animation: none;
+}
+
+/* খুব ছোট ফোনে একটু ছোট */
+@media (max-width: 360px) {
+  .menu-toggle { padding: 0 10px; gap: 6px; }
+  .menu-toggle::after { font-size: 0.82rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .menu-toggle { animation: none; }
+}
+
+/* ===== Popup: Indoor / Outdoor dropdown inside each sub category ===== */
+.dropdown-menu .sub-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: rgba(255, 255, 255, 0.92);
+  font: inherit;
+  font-size: 0.88rem;
+  text-align: left;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.dropdown-menu .sub-toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #FFD21F;
+}
+
+.sub-arrow {
+  margin-left: 8px;
+  font-size: 0.7rem;
+  transition: transform 0.2s ease;
+}
+
+.has-sub.is-sub-open > .sub-toggle .sub-arrow {
+  transform: rotate(180deg);
+}
+
+.dropdown-menu .sub-menu {
+  display: none;
+  list-style: none;
+  margin: 2px 0 6px 14px;
+  padding: 2px 0 2px 8px;
+  border-left: 2px solid rgba(255, 210, 31, 0.55);
+}
+
+.has-sub.is-sub-open > .sub-menu {
+  display: block;
+}
+
+.dropdown-menu .sub-menu a {
+  min-height: 36px;
+  font-size: 0.84rem;
+}
+
+@media (min-width: 901px) {
+  .dropdown-menu .sub-toggle {
+    color: var(--color-text);
+  }
+
+  .dropdown-menu .sub-toggle:hover {
+    background: var(--color-primary-soft);
+    color: var(--color-primary);
+  }
+}
+
+/* ===== View Details popup (opens when "View Details" is clicked) ===== */
+.details-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(8, 20, 56, 0.62);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  overscroll-behavior: contain;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.details-modal.is-visible {
+  opacity: 1;
+}
+
+.details-modal[hidden] {
+  display: none;
+}
+
+.details-modal-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 460px;
+  max-height: 85vh;
+  max-height: 85dvh;
+  background: var(--color-surface);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(6, 16, 48, 0.45);
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+
+/* Dark blue header (same blue as the site banner) with a yellow line under it */
+.details-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 16px 16px 20px;
+  background: linear-gradient(135deg, #0E2363 0%, #1539A8 100%);
+  border-bottom: 3px solid var(--color-yellow);
+}
+
+.details-modal-heading {
+  min-width: 0;
+}
+
+.details-modal-eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  color: #77A7FF;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.details-modal-title {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.details-modal-close {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.details-modal-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(90deg);
+}
+
+.details-modal-close:focus-visible,
+.details-modal-body:focus-visible {
+  outline: 2px solid var(--color-yellow);
+  outline-offset: 2px;
+}
+
+.details-modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 20px;
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--color-text-muted);
+  -webkit-overflow-scrolling: touch;
+}
+
+.details-modal-body .details-block strong {
+  color: var(--color-primary);
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.details-modal-body .details-block + .details-block {
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+/* Amazon disclosure strip at the bottom of the popup */
+.details-modal-disclosure {
+  margin: 0;
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--color-primary-soft);
+  border-top: 1px solid #D3E0F8;
+  color: var(--color-primary-dark);
+  font-size: 0.76rem;
+  font-weight: 500;
+  line-height: 1.45;
+  text-align: center;
+}
+
+body.details-open {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .details-modal,
+  .details-modal-card,
+  .details-modal-close {
+    transition: none;
+  }
+}
+/* ===== Dogs পেজের আলাদা banner ===== */
+body[data-page="dogs"] {
+  --hero-banner: url('../images/banner/dog-banner.webp');
+}
+
+/* বড় স্ক্রিন (ল্যাপটপ/ডেস্কটপ): index পেজের মতো ডান দিকে */
+body[data-page="dogs"] .hero-banner {
+  background-position: 0 0, right top, right 30%;
+}
+
+/* মাঝারি স্ক্রিন */
+@media (min-width: 901px) and (max-width: 1180px) {
+  body[data-page="dogs"] .hero-banner {
+    background-size: 100% 100%, 720px 100%, 720px auto;
+    background-position: 0 0, right top, right top;
+  }
+}
+
+/* ট্যাবলেট ও মোবাইল */
+@media (max-width: 900px) {
+  body[data-page="dogs"] .hero-banner {
+    background-size: 100% 100%, 0 0, 130% auto;
+    background-position: 0 0, 0 0, 0 40%;
+  }
+}
+/* ===== Subscribe: menu এর ভেতর থেকে সরিয়ে Menu button এর নিচে হলুদ লেখা ===== */
+.nav-subscribe-item {
+  display: none !important;
+}
+
+.menu-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.header-subscribe {
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--color-yellow);
+  text-decoration: underline;
+  text-decoration-color: var(--color-yellow);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  white-space: nowrap;
+  padding: 2px 4px;
+  animation: subShake 2s ease-in-out infinite;
+}
+
+.header-subscribe:hover {
+  color: var(--color-yellow-hover);
+}
+
+@keyframes subShake {
+  0%, 55%, 100% { transform: translateX(0); }
+  60% { transform: translateX(-5px); }
+  66% { transform: translateX(5px); }
+  72% { transform: translateX(-4px); }
+  78% { transform: translateX(4px); }
+  84% { transform: translateX(-2px); }
+  90% { transform: translateX(2px); }
+}
+
+/* মোবাইলে logo আর Menu button একই উচ্চতায় উপরে থাকবে */
+@media (max-width: 900px) {
+  .site-header {
+    align-items: flex-start;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-subscribe { animation: none; }
+}
+/* ===== Compare Products button (দাঁড়িপাল্লা watermark সহ) ===== */
+.btn-compare {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  min-width: 190px;
+}
+
+.btn-compare .btn-compare-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 64px;
+  height: 64px;
+  transform: translate(-50%, -50%);
+  color: #111827;
+  opacity: 0.16;
+  z-index: -1;
+  pointer-events: none;
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.btn-compare:hover .btn-compare-bg {
+  opacity: 0.24;
+  transform: translate(-50%, -50%) rotate(-6deg) scale(1.08);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .btn-compare .btn-compare-bg {
+    transition: none;
+  }
+}
+/* ===== Reviews page: Dogs / Cats dropdown filter ===== */
+.pet-filter {
+  position: relative;
+}
+
+.pet-filter-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.pet-filter-arrow {
+  font-size: 0.7rem;
+  transition: transform 0.2s ease;
+}
+
+.pet-filter.is-open > .pet-filter-trigger .pet-filter-arrow,
+.pet-sub.is-open > .pet-sub-toggle .pet-filter-arrow {
+  transform: rotate(180deg);
+}
+
+.pet-filter-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 50;
+  list-style: none;
+  margin: 0;
+  padding: 6px;
+  min-width: 240px;
+  max-height: 70vh;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.pet-filter[data-pet="cats"] .pet-filter-menu {
+  left: auto;
+  right: 0;
+}
+
+.pet-filter[data-pet="top-picks"] .pet-filter-menu {
+  left: auto;
+  right: 0;
+  min-width: 160px;
+}
+
+.pet-filter.is-open > .pet-filter-menu {
+  display: block;
+}
+
+.pet-filter-menu button {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 40px;
+  padding: 6px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--color-text);
+  font: inherit;
+  font-size: 0.88rem;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pet-filter-menu button:hover {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+}
+
+.pet-filter-menu .pet-all-btn {
+  font-weight: 700;
+}
+
+.pet-use-menu {
+  display: none;
+  list-style: none;
+  margin: 2px 0 6px 14px;
+  padding: 2px 0 2px 8px;
+  border-left: 2px solid var(--color-yellow);
+}
+
+.pet-sub.is-open > .pet-use-menu {
+  display: block;
+}
+
+.pet-use-menu button {
+  min-height: 36px;
+  font-size: 0.84rem;
+}
+
+.pet-filter-menu button.is-selected {
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  font-weight: 700;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pet-filter-arrow {
+    transition: none;
+  }
+}
+/* ===== FAQ: plus icon + More button + More-questions popup ===== */
+.faq-question > span:last-child {
+  flex: 0 0 auto;
+  font-size: 1.4rem;
+  line-height: 1;
+  color: var(--color-primary);
+  transition: transform 0.25s ease;
+}
+
+.faq-item.is-open .faq-question > span:last-child {
+  transform: rotate(45deg);
+}
+
+.faq-more-btn {
+  display: flex;
+  margin: 16px auto 0;
+  min-width: 160px;
+}
+
+.faq-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(8, 20, 56, 0.62);
+  -webkit-backdrop-filter: blur(3px);
+  backdrop-filter: blur(3px);
+  overscroll-behavior: contain;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.faq-modal.is-visible {
+  opacity: 1;
+}
+
+.faq-modal[hidden] {
+  display: none;
+}
+
+.faq-modal-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: 520px;
+  max-height: 85vh;
+  max-height: 85dvh;
+  background: var(--color-surface);
+  border-radius: 24px;
+  box-shadow: 0 24px 60px rgba(6, 16, 48, 0.45);
+  overflow: hidden;
+  will-change: transform, opacity;
+}
+
+.faq-modal-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 18px 16px 16px 20px;
+  background: linear-gradient(135deg, #0E2363 0%, #1539A8 100%);
+  border-bottom: 3px solid var(--color-yellow);
+}
+
+.faq-modal-eyebrow {
+  display: block;
+  margin-bottom: 4px;
+  color: #77A7FF;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.faq-modal-title {
+  margin: 0;
+  color: #FFFFFF;
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.faq-modal-close {
+  flex: 0 0 auto;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.16);
+  color: #FFFFFF;
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.18s ease, transform 0.18s ease;
+}
+
+.faq-modal-close:hover {
+  background: rgba(255, 255, 255, 0.3);
+  transform: rotate(90deg);
+}
+
+.faq-modal-close:focus-visible,
+.faq-modal-body:focus-visible {
+  outline: 2px solid var(--color-yellow);
+  outline-offset: 2px;
+}
+
+.faq-modal-body {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: 16px 20px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.faq-modal-foot {
+  padding: 12px 20px calc(12px + env(safe-area-inset-bottom, 0px));
+  background: var(--color-primary-soft);
+  border-top: 1px solid #D3E0F8;
+}
+
+.faq-modal-foot .btn-outline {
+  width: 100%;
+  background: var(--color-surface);
+}
+
+.faq-modal-foot .btn-outline:hover {
+  background: var(--color-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .faq-modal,
+  .faq-question > span:last-child {
+    transition: none;
+  }
+}
+/* ===== Home: Dogs / Cats cards ===== */
+.pet-cards {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.pet-card {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: 190px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background-color: #0E2363;
+  background-size: cover;
+  background-position: center 30%;
+  box-shadow: var(--shadow-card);
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pet-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(10, 26, 76, 0) 35%, rgba(10, 26, 76, 0.88) 100%);
+}
+
+.pet-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  text-decoration: none;
+}
+
+/* ছবি বদলাতে চাইলে শুধু এই দুই লাইনের নাম বদলাও */
+.pet-card--dogs { background-image: url('../images/banner/dog-banner.webp'); }
+.pet-card--cats { background-image: url('../images/banner/cat-banner.webp'); }
+
+.pet-card-label {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 14px 16px;
+}
+
+.pet-card-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.pet-card-sub {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--color-yellow);
+  margin-top: 4px;
+}
+
+/* ===== Home: View All Products card ===== */
+.all-products-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 110px;
+  margin-top: 14px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.all-products-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  text-decoration: none;
+}
+
+.all-products-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.all-products-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(14, 35, 99, 0.78), rgba(31, 79, 224, 0.35));
+}
+
+.all-products-text {
+  position: relative;
+  font-size: clamp(1.2rem, 4vw, 1.6rem);
+  font-weight: 700;
+}
+
+/* ===== Home: How We Help You Choose ===== */
+.how-help-section {
+  padding-top: 8px;
+}
+
+.how-help-title {
+  margin-bottom: 16px;
+}
+
+.how-help-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.how-tile {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 16px 14px;
+  box-shadow: var(--shadow-card);
+}
+
+.how-tile svg {
+  color: var(--color-primary);
+}
+
+.how-tile h3 {
+  margin: 8px 0 4px;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.how-tile p {
+  margin: 0;
+  font-size: 0.85rem;
+  line-height: 1.45;
+  color: var(--color-text-muted);
+}
+
+@media (min-width: 900px) {
+  .pet-card { min-height: 280px; }
+  .all-products-card { min-height: 130px; }
+  .how-help-grid { grid-template-columns: repeat(4, 1fr); }
+}
+/* ===== Dogs/Cats card: উপরের badge ও বর্ণনার লেখা ===== */
+.pet-card-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--color-yellow);
+  color: #111827;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.2);
+}
+
+.pet-card-desc {
+  margin-top: 4px;
+  font-size: 0.8rem;
+  line-height: 1.35;
+  color: rgba(255, 255, 255, 0.92);
+}
+/* ===== Home: Dogs / Cats / View All card zoom in-out animation ===== */
+@keyframes cardZoom {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.04); }
+}
+
+@keyframes textZoom {
+  0%, 100% { transform: scale(1); }
+  50%      { transform: scale(1.12); }
+}
+
+/* Dogs ও Cats card */
+.pet-card {
+  animation: cardZoom 2.4s ease-in-out infinite;
+}
+
+/* Cats card একটু পরে শুরু হবে, তাই দুটো একসাথে না নড়ে পালা করে নড়বে */
+.pet-card--cats {
+  animation-delay: 0.6s;
+}
+
+/* "See all dog picks →" / "See all cat picks →" লেখা */
+.pet-card-sub {
+  transform-origin: left center;
+  animation: textZoom 1.8s ease-in-out infinite;
+}
+
+/* View All Products card (পুরো width, তাই একটু কম zoom) */
+.all-products-card {
+  animation: cardZoom 2.4s ease-in-out infinite;
+  animation-delay: 1.2s;
+}
+
+.all-products-card .all-products-text {
+  animation: textZoom 1.8s ease-in-out infinite;
+  animation-delay: 1.2s;
+}
+
+/* Mouse নিলে animation থামবে, যাতে click করা সহজ হয় */
+.pet-card:hover,
+.all-products-card:hover {
+  animation-play-state: paused;
+}
+
+/* যাদের phone-এ "reduce motion" চালু, তাদের জন্য বন্ধ */
+@media (prefers-reduced-motion: reduce) {
+  .pet-card,
+  .pet-card-sub,
+  .all-products-card,
+  .all-products-card .all-products-text {
+    animation: none;
+  }
+}
+/* ===== Cats পেজের আলাদা banner ===== */
+body[data-page="cats"] {
+  --hero-banner: url('../images/banner/cat-banner.webp');
+}
+
+/* বড় স্ক্রিন (ল্যাপটপ/ডেস্কটপ) */
+body[data-page="cats"] .hero-banner {
+  background-position: 0 0, right top, right 30%;
+}
+
+/* মাঝারি স্ক্রিন */
+@media (min-width: 901px) and (max-width: 1180px) {
+  body[data-page="cats"] .hero-banner {
+    background-size: 100% 100%, 720px 100%, 720px auto;
+    background-position: 0 0, right top, right top;
+  }
+}
+
+/* ট্যাবলেট ও মোবাইল */
+@media (max-width: 900px) {
+  body[data-page="cats"] .hero-banner {
+    background-size: 100% 100%, 0 0, 130% auto;
+    background-position: 0 0, 0 0, 0 40%;
+  }
+}
+/* "Best for Indoor Cats"-এর মতো লম্বা লেখা যেন share button-এর উপর না যায় */
+.badge-top-pick {
+  max-width: calc(100% - 64px);
+  line-height: 1.25;
+}
+/* ==========================================================================
+   COMPARE PAGE — mobile-friendly comparison table
+   ========================================================================== */
+/* html ও body দুটোতেই overflow-x:hidden থাকায় sticky কাজ করে না; তাই শুধু এই পেজে clip */
+body[data-page="compare"] { overflow-x: clip; }
+
+.cmp-filter { display: flex; gap: 8px; margin-bottom: 16px; flex-wrap: wrap; }
+.cmp-chip {
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text-muted);
+  font: inherit; font-size: 0.85rem; font-weight: 600;
+  padding: 6px 16px; border-radius: var(--radius-pill); cursor: pointer;
+}
+.cmp-chip.is-active { background: var(--color-primary); border-color: var(--color-primary); color: #fff; }
+
+.cmp { margin-top: 14px; }
+.cmp-head, .cmp-row {
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: 6px;
+}
+.cmp-spacer { display: none; }
+
+/* Sticky head: নিচে স্ক্রল করলেও কোনটা কোন product বোঝা যাবে */
+.cmp-head {
+  position: sticky; top: 0; z-index: 5;
+  background: var(--color-surface);
+  padding: 8px 0;
+  border-bottom: 1px solid var(--color-border);
+}
+.cmp-prod { text-align: center; min-width: 0; }
+.cmp-prod img {
+  width: 48px; height: 48px; margin: 0 auto 4px;
+  object-fit: cover; border-radius: 12px; background: var(--color-bg);
+}
+.cmp-name { display: block; font-size: 0.72rem; font-weight: 700; line-height: 1.25; color: var(--color-text); }
+.cmp-badge {
+  display: inline-block; margin-top: 3px; padding: 1px 7px;
+  font-size: 0.6rem; font-weight: 700; line-height: 1.5;
+  background: var(--color-yellow); color: #111827; border-radius: var(--radius-pill);
+}
+
+.cmp-label {
+  grid-column: 1 / -1;
+  padding: 12px 2px 2px;
+  font-size: 0.68rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+.cmp-cell {
+  background: var(--color-bg);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  padding: 9px 7px;
+  font-size: 0.8rem; line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+.cmp-cell.is-win {
+  background: #E8F6EC; border-color: #BFE5CB; color: #14532D; font-weight: 600;
+}
+.cmp-cell.is-win::before { content: "\2713\00a0"; font-weight: 700; color: var(--color-green); }
+
+.cmp-cell-action { background: transparent; padding: 0; }
+.cmp-btn {
+  display: block; text-align: center;
+  background: var(--color-yellow); color: #111827;
+  font-size: 0.72rem; font-weight: 700; line-height: 1.25;
+  padding: 9px 4px; border-radius: 10px; text-decoration: none;
+}
+.cmp-btn:hover { background: var(--color-yellow-hover); }
+
+.cmp-verdict {
+  margin-top: 22px; padding: 16px 18px;
+  background: var(--color-primary-soft);
+  border-left: 4px solid var(--color-primary);
+  border-radius: var(--radius-md);
+}
+.cmp-verdict h3 { margin: 0 0 8px; color: var(--color-primary-dark); }
+
+.cmp-more {
+  margin-top: 12px; border: 1px solid var(--color-border);
+  border-radius: var(--radius-md); background: var(--color-surface);
+}
+.cmp-more summary {
+  cursor: pointer; padding: 12px 16px;
+  font-size: 0.88rem; font-weight: 600; color: var(--color-text);
+}
+.cmp-more .two-col-grid { padding: 0 12px 12px; }
+
+@media (min-width: 768px) {
+  .cmp-head, .cmp-row { grid-template-columns: 170px repeat(var(--cols), minmax(0, 1fr)); gap: 10px; }
+  .cmp-spacer { display: block; }
+  .cmp-label { grid-column: auto; align-self: center; padding: 0; font-size: 0.78rem; }
+  .cmp-row { padding: 6px 0; border-bottom: 1px solid var(--color-border); }
+  .cmp-prod img { width: 72px; height: 72px; }
+  .cmp-name { font-size: 0.9rem; }
+  .cmp-badge { font-size: 0.68rem; }
+  .cmp-cell { font-size: 0.92rem; padding: 12px 14px; }
+  .cmp-btn { font-size: 0.85rem; padding: 10px 8px; }
+}
+/* ===== Top Picks chip + single-row filter bar (Dogs / Cats) ===== */
+.filter-btn--top {
+  border-color: #E0A800;
+  color: #8A6500;
+  background: #FFF8E1;
+}
+.filter-btn--top:hover {
+  border-color: #E0A800;
+  color: #8A6500;
+}
+.filter-btn--top.is-active {
+  background: #F5B301;
+  border-color: #F5B301;
+  color: #1F2937;
+}
+@media (max-width: 700px) {
+  .filter-bar:not(.use-filter-bar) {
+    gap: 6px;
+  }
+  .filter-bar:not(.use-filter-bar) .filter-btn {
+    min-height: 34px;
+    padding: 6px 12px;
+    font-size: 0.8rem;
+  }
+}
+/* Reviews page: Cats menu stays fully visible on small screens */
+@media (max-width: 700px) {
+  .filter-bar {
+    position: relative;
+  }
+  .pet-filter[data-pet="cats"] {
+    position: static;
+  }
+  .pet-filter[data-pet="cats"] .pet-filter-menu {
+    left: 56px;
+    right: auto;
+  }
+}
+/* ===== Home: Compare Products card ===== */
+.compare-home-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 130px;
+  margin-top: 14px;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  color: #FFFFFF;
+  text-decoration: none;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.compare-home-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow-card-hover);
+  text-decoration: none;
+}
+
+.compare-home-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.compare-home-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, rgba(14, 35, 99, 0.72) 0%, rgba(14, 35, 99, 0.35) 55%, rgba(14, 35, 99, 0) 100%);
+}
+
+.compare-home-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 0 8px;
+  text-align: center;
+}
+
+.compare-home-title {
+  font-size: clamp(1.1rem, 3.8vw, 1.5rem);
+  font-weight: 700;
+}
+
+.compare-home-sub {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--color-yellow);
+}
+
+@media (min-width: 900px) {
+  .compare-home-card { min-height: 150px; }
+}
+/* ===== Compare Products card: same zoom animation as Dogs / Cats / View All ===== */
+.compare-home-card {
+  animation: cardZoom 2.4s ease-in-out infinite;
+  animation-delay: 1.8s;
+}
+
+.compare-home-card .compare-home-title {
+  animation: textZoom 1.8s ease-in-out infinite;
+  animation-delay: 1.8s;
+}
+
+/* Mouse নিলে animation থামবে, যাতে click করা সহজ হয় */
+.compare-home-card:hover {
+  animation-play-state: paused;
+}
+
+/* "reduce motion" চালু থাকলে animation বন্ধ */
+@media (prefers-reduced-motion: reduce) {
+  .compare-home-card,
+  .compare-home-card .compare-home-title {
+    animation: none;
+  }
+}
+/* ===== Compare table: two buttons (View Product + Check on Amazon) ===== */
+.cmp-cell-action {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.cmp-btn--view {
+  background: var(--color-primary);
+  color: #FFFFFF;
+}
+.cmp-btn--view:hover {
+  background: var(--color-primary-dark);
+}
+@media (min-width: 768px) {
+  .cmp-cell-action { flex-direction: row; gap: 8px; }
+  .cmp-cell-action .cmp-btn { flex: 1 1 0; display: flex; align-items: center; justify-content: center; }
+}
+
+/* ===== Product card: yellow "Check Comparison" link ===== */
+.btn-check-compare {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: var(--color-yellow);
+  color: #111827;
+  font-size: 0.74rem;
+  font-weight: 700;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+.btn-check-compare:hover {
+  background: var(--color-yellow-hover);
+  text-decoration: none;
+}
+/* ===== Compare table: blink the chosen product's column ===== */
+.cmp-blink { animation: cmpGlow 1.1s ease; position: relative; z-index: 1; }
+@keyframes cmpGlow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 210, 31, 0); }
+  20%, 70% { box-shadow: 0 0 0 3px #FFD21F, 0 6px 18px rgba(31, 79, 224, 0.25); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cmp-blink { animation: none; box-shadow: 0 0 0 3px #FFD21F; }
+}
+.share-btn.cmp-share-prod { position: relative; top: auto; right: auto; margin: 6px auto 0; width: 30px; height: 30px; }
+.share-btn.cmp-share-table { position: relative; top: auto; right: auto; width: auto; height: auto; padding: 8px 14px; gap: 6px; border-radius: 999px; font-weight: 700; }
+.cmp-card.share-highlight { animation: shareGlow 1.1s ease; }
+@media (prefers-reduced-motion: reduce) {
+  .cmp-card.share-highlight { animation: none; box-shadow: 0 0 0 4px #FFD21F; }
+}
+/* ===== "Shared with you" label ===== */
+.cmp-prod.cmp-blink::after,
+.cmp-card.share-highlight::before {
+  content: "👉 Shared with you";
+  background: #FFD21F; color: #111827;
+  font-weight: 700; line-height: 1.3; text-align: center;
+  border-radius: 999px;
+}
+.cmp-prod.cmp-blink::after {
+  display: block; margin-top: 6px; padding: 3px 4px;
+  font-size: 0.65rem; border-radius: 10px;
+}
+.cmp-card.share-highlight::before {
+  display: table; margin: 0 auto 10px; padding: 5px 14px;
+  font-size: 0.85rem;
+}
+/* ===== Product card: "Shared with you" label ===== */
+.product-card.share-highlight::before {
+  content: "👉 Shared with you";
+  display: block; padding: 7px 10px;
+  background: #FFD21F; color: #111827;
+  font-size: 0.85rem; font-weight: 700; text-align: center;
+}
+.product-card.share-highlight.from-compare::before { content: "👉 You picked this"; }
+.cmp-prod.cmp-blink.from-card::after { content: "👉 You picked this"; }
+/* ===== Pet Care guides: no-image fallback + popup text styles ===== */
+.guide-thumb-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 3rem;
+  background: linear-gradient(135deg, #EBF1FD, #DCE4F2);
+}
+.guide-modal-body {
+  margin: 0 0 18px;
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.65;
+}
+.guide-modal-body p { margin: 0 0 12px; }
+.guide-modal-body .guide-sub {
+  margin: 18px 0 8px;
+  font-size: 1rem;
+  color: var(--color-text);
+}
+.guide-modal-body .guide-list {
+  margin: 0 0 12px;
+  padding-left: 20px;
+}
+.guide-modal-body .guide-list li { margin-bottom: 6px; }
+
+/* ==========================================================================
+   GUIDE FILTER SYSTEM (Pet Care & Buying Guides page)
+   ========================================================================== */
+.gf-panel {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card);
+  padding: 18px;
+  margin-bottom: 22px;
+}
+
+.gf-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 28px;
+}
+
+.gf-row + .gf-row {
+  margin-top: 16px;
+}
+
+.gf-group {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.gf-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.gf-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.gf-pill {
+  font-family: inherit;
+  font-size: 0.88rem;
+  font-weight: 500;
+  padding: 8px 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  color: var(--color-text);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.gf-pill:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+
+.gf-pill.is-active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+.gf-row--selects {
+  align-items: flex-end;
+}
+
+.gf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1 1 180px;
+  min-width: 0;
+}
+
+.gf-select {
+  width: 100%;
+  font-family: inherit;
+  font-size: 0.92rem;
+  padding: 10px 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.gf-select:disabled {
+  background: var(--color-bg);
+  color: var(--color-text-muted);
+  cursor: not-allowed;
+}
+
+.gf-select:focus-visible,
+.gf-pill:focus-visible,
+.gf-reset:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+.gf-reset {
+  flex: 0 0 auto;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  padding: 10px 18px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-primary);
+  background: var(--color-primary-soft);
+  color: var(--color-primary);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.gf-reset:hover {
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.gf-count {
+  margin: 14px 0 0;
+  font-size: 0.88rem;
+  color: var(--color-text-muted);
+}
+
+.gf-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  padding: 40px 20px;
+}
+
+.gf-empty-icon {
+  font-size: 2.4rem;
+  margin-bottom: 8px;
+}
+
+.gf-empty h3 {
+  margin: 0 0 8px;
+  font-size: 1.2rem;
+}
+
+.gf-empty p {
+  margin: 0 auto 16px;
+  max-width: 420px;
+  color: var(--color-text-muted);
+}
+
+@media (max-width: 640px) {
+  .gf-panel { padding: 14px; }
+  .gf-group { width: 100%; }
+  .gf-pill { flex: 1 1 auto; text-align: center; }
+  .gf-field { flex: 1 1 100%; }
+  .gf-select { font-size: 1rem; }
+  .gf-reset { width: 100%; }
+}
+/* ===== Paw Pickings Rating box ===== */
+.paw-rating {
+  margin-bottom: 14px;
+  padding: 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid #D3E0F8;
+  background: var(--color-primary-soft);
+}
+
+.paw-rating-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.paw-rating-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--color-primary-dark);
+}
+
+.paw-rating-logo {
+  width: 26px;
+  height: 26px;
+  object-fit: contain;
+  border-radius: 6px;
+  flex-shrink: 0;
+}
+
+.paw-rating-score {
+  font-size: 1.5rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-primary);
+}
+
+.paw-rating-score small {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.paw-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 6px;
+  font-size: 0.78rem;
+}
+
+.paw-bar-label {
+  flex: 0 0 72px;
+  color: var(--color-text-muted);
+}
+
+.paw-bar-track {
+  flex: 1 1 auto;
+  height: 7px;
+  border-radius: var(--radius-pill);
+  background: #FFFFFF;
+  overflow: hidden;
+}
+
+.paw-bar-fill {
+  display: block;
+  height: 100%;
+  border-radius: var(--radius-pill);
+  background: var(--color-primary);
+}
+
+.paw-bar-num {
+  flex: 0 0 18px;
+  text-align: right;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.paw-note {
+  margin: 10px 0 0;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: var(--color-text);
+}
+
+.paw-basis {
+  margin: 6px 0 0;
+  font-size: 0.72rem;
+  font-style: italic;
+  color: var(--color-text-muted);
+}
+/* ===== Pet Care পেজের আলাদা banner ===== */
+body[data-page="pet-care"] {
+  --hero-banner: url('../images/banner/pet-care-banner.webp');
+}
+
+/* বড় স্ক্রিন: ছবি ডান দিকে */
+body[data-page="pet-care"] .hero-banner {
+  background-position: 0 0, right top, right top;
+}
+
+/* মাঝারি স্ক্রিন */
+@media (min-width: 901px) and (max-width: 1180px) {
+  body[data-page="pet-care"] .hero-banner {
+    background-size: 100% 100%, 720px 100%, 720px auto;
+    background-position: 0 0, right top, right top;
+  }
+}
+
+/* ট্যাবলেট ও মোবাইল: কুকুর-বিড়ালের মুখ যেন দেখা যায় */
+@media (max-width: 900px) {
+  body[data-page="pet-care"] .hero-banner {
+    background-size: 100% 100%, 0 0, cover;
+    background-position: 0 0, 0 0, 72% 40%;
+  }
+}
+/* ===== Lightbox video slide ===== */
+.lightbox-video { position: relative; width: 100%; max-width: 900px; aspect-ratio: 16 / 9; background: #000; border-radius: 8px; overflow: hidden; }
+.lightbox-video img, .lightbox-video iframe, .lightbox-video video { width: 100%; height: 100%; border: 0; object-fit: cover; }
+.lightbox-video video { object-fit: contain; }
+.lightbox-video .lightbox-play { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 64px; height: 64px; border: 0; border-radius: 50%; background: rgba(0,0,0,0.65); color: #fff; font-size: 1.5rem; cursor: pointer; 
+}
+/* Product card: Research Score */
+.card-score {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0 12px;
+  font-size: 0.95rem;
+}
+.card-score img {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+.card-score strong {
+  color: #d18f00;
+}
