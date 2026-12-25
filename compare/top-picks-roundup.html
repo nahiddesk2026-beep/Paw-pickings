@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <base href="../" />
+  <title>Top Picks Comparison Roundup | Paw Pickings</title>
+  <meta name="description" content="Quickly compare our three highest-rated everyday pet essentials side by side." />
+  <link rel="canonical" href="https://YOUR-SITE-URL/compare/top-picks-roundup.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Top Picks Comparison Roundup | Paw Pickings" />
+  <meta property="og:description" content="Quickly compare our three highest-rated everyday pet essentials side by side." />
+  <meta property="og:url" content="https://YOUR-SITE-URL/compare/top-picks-roundup.html" />
+  <meta property="og:image" content="https://YOUR-SITE-URL/images/banner/og-image.jpg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/png" sizes="96x96" href="images/favicon.png" />
+  <link rel="apple-touch-icon" href="images/apple-touch-icon.png" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body data-page="compare">
+
+  <header class="hero-banner hero-banner--compact">
+    <div class="container">
+      <div class="site-header">
+        <a href="index.html" class="brand-link">
+          <img src="images/logo.png" alt="Paw Pickings logo" class="brand-logo" width="44" height="44" />
+          <span class="brand-text">
+            <span class="brand-name">Paw <span class="brand-accent">Pickings</span></span>
+            <span class="brand-tagline"><span class="tag-word">Love</span><span class="tag-word">&bull; Care</span><span class="tag-word">&bull; Share</span></span>
+          </span>
+        </a>
+        <button type="button" id="menu-toggle" class="menu-toggle" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-nav">&#9776;</button>
+      </div>
+
+      <nav id="main-nav" class="main-nav" aria-label="Main navigation">
+        <ul class="nav-list">
+          <li class="nav-item"><a href="index.html" class="nav-link" data-nav-page="home">Home</a></li>
+          <li class="nav-item nav-item-dropdown">
+            <button type="button" class="dropdown-trigger" data-nav-page="dogs" aria-expanded="false">
+              <span>Dogs</span><span class="dropdown-arrow" aria-hidden="true">&#9662;</span>
+            </button>
+            <ul class="dropdown-menu">
+               <li><a href="dogs.html">All Dogs</a></li>
+  <li><a href="dogs.html#food-treats">Food &amp; Treats</a></li>
+              <li><a href="dogs.html#fountains-bowls">Water Fountains &amp; Bowls</a></li>
+              <li><a href="dogs.html#beds-furniture">Beds &amp; Furniture</a></li>
+              <li><a href="dogs.html#toys">Toys</a></li>
+              <li><a href="dogs.html#grooming">Grooming</a></li>
+              <li><a href="dogs.html#collars-leashes">Collars &amp; Leashes</a></li>
+              <li><a href="dogs.html#travel-carriers">Travel &amp; Carriers</a></li>
+            </ul>
+          </li>
+          <li class="nav-item nav-item-dropdown">
+            <button type="button" class="dropdown-trigger" data-nav-page="cats" aria-expanded="false">
+              <span>Cats</span><span class="dropdown-arrow" aria-hidden="true">&#9662;</span>
+            </button>
+            <ul class="dropdown-menu">
+             <li><a href="cats.html">All Cats</a></li>
+  <li><a href="cats.html#food-treats">Food &amp; Treats</a></li>
+              <li><a href="cats.html#fountains-bowls">Water Fountains &amp; Bowls</a></li>
+              <li><a href="cats.html#beds-furniture">Beds &amp; Furniture</a></li>
+              <li><a href="cats.html#toys">Toys</a></li>
+              <li><a href="cats.html#grooming">Grooming</a></li>
+              <li><a href="cats.html#cat-trees">Cat Trees</a></li>
+              <li><a href="cats.html#travel-carriers">Travel &amp; Carriers</a></li>
+            </ul>
+          </li>
+          <li class="nav-item"><a href="pet-care.html" class="nav-link" data-nav-page="pet-care">Pet Care</a></li>
+          <li class="nav-item"><a href="reviews.html" class="nav-link" data-nav-page="reviews">Reviews</a></li>
+          <li class="nav-item"><a href="compare.html" class="nav-link" data-nav-page="compare">Compare</a></li>
+          <li class="nav-item"><a href="about.html" class="nav-link" data-nav-page="about">About Us</a></li>
+          <li class="nav-item"><a href="contact.html" class="nav-link" data-nav-page="contact">Contact</a></li>
+          <li class="nav-item nav-subscribe-item"><a href="index.html#subscribe" class="btn-nav-subscribe">Subscribe</a></li>
+        </ul>
+      </nav>
+
+      <div class="hero-content">
+        <h1 class="hero-title hero-title--fly" style="font-size:clamp(1.8rem,4.5vw,3rem);">Top Picks Comparison Roundup</h1>
+        <p class="hero-subtitle">Quickly compare our three highest-rated everyday pet essentials side by side.</p>
+      </div>
+    </div>
+  </header>
+
+  <section class="search-section" aria-label="Product Search">
+    <div class="container">
+      <form id="search-form" class="search-form" role="search">
+        <label for="search-input" class="sr-only">Search for pet products</label>
+        <input type="search" id="search-input" class="search-input" placeholder="Search for pet products..." autocomplete="off" />
+        <button type="submit" class="search-btn">Search</button>
+      </form>
+      <div id="search-status" class="search-status" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <main>
+    <section class="page-section">
+      <div class="container">
+      <div id="compare-root" data-id="top-picks-roundup"><article class="content-card cmp-card" id="top-picks-roundup" data-pet="dogs"><h2>Top Picks Comparison Roundup</h2><p>Quickly compare our three highest-rated everyday pet essentials side by side.</p><button type="button" class="share-btn cmp-share-table" data-share-url="compare/top-picks-roundup.html?share=table#top-picks-roundup" data-share-title="Top Picks Comparison Roundup" aria-label="Share Top Picks Comparison Roundup"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"></line><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"></line></svg><span>Share this table</span></button><div class="cmp" style="--cols:3"><div class="cmp-head"><div class="cmp-spacer"></div><div class="cmp-prod" data-pid="dog-orthopedic-bed"><img src="images/products/dog-bed.jpg" alt="Orthopedic Memory Foam Bolster Dog Bed" loading="lazy" /><span class="cmp-name">Dog Bed</span><button type="button" class="share-btn cmp-share-prod" data-share-url="compare/top-picks-roundup.html?product=dog-orthopedic-bed#top-picks-roundup" data-share-title="Orthopedic Memory Foam Bolster Dog Bed" aria-label="Share Orthopedic Memory Foam Bolster Dog Bed"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"></line><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"></line></svg></button></div><div class="cmp-prod" data-pid="cat-stainless-fountain"><img src="images/products/cat-fountain.jpg" alt="Ultra-Quiet Stainless Steel Cat Water Fountain" loading="lazy" /><span class="cmp-name">Cat Fountain</span><span class="cmp-badge">Top Rated</span><button type="button" class="share-btn cmp-share-prod" data-share-url="compare/top-picks-roundup.html?product=cat-stainless-fountain#top-picks-roundup" data-share-title="Ultra-Quiet Stainless Steel Cat Water Fountain" aria-label="Share Ultra-Quiet Stainless Steel Cat Water Fountain"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"></line><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"></line></svg></button></div><div class="cmp-prod" data-pid="dog-no-pull-harness"><img src="images/products/dog-harness.jpg" alt="Reflective No-Pull Padded Dog Harness &amp; Leash Set" loading="lazy" /><span class="cmp-name">Dog Harness</span><button type="button" class="share-btn cmp-share-prod" data-share-url="compare/top-picks-roundup.html?product=dog-no-pull-harness#top-picks-roundup" data-share-title="Reflective No-Pull Padded Dog Harness &amp; Leash Set" aria-label="Share Reflective No-Pull Padded Dog Harness &amp; Leash Set"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"></line><line x1="15.4" y1="6.5" x2="8.6" y2="10.5"></line></svg></button></div></div><div class="cmp-row"><div class="cmp-label">Best For</div><div class="cmp-cell" data-pid="dog-orthopedic-bed">Senior &amp; large-breed dogs</div><div class="cmp-cell" data-pid="cat-stainless-fountain">Picky drinkers &amp; multi-cat homes</div><div class="cmp-cell" data-pid="dog-no-pull-harness">Daily walks &amp; leash training</div></div><div class="cmp-row"><div class="cmp-label">Key Highlight</div><div class="cmp-cell" data-pid="dog-orthopedic-bed">Washable cover &amp; joint-support foam</div><div class="cmp-cell" data-pid="cat-stainless-fountain">Dishwasher-safe bowl &amp; quiet pump</div><div class="cmp-cell" data-pid="dog-no-pull-harness">Dual-clip chest support &amp; breathable mesh</div></div><div class="cmp-row cmp-row-action"><div class="cmp-label">Where to Check</div><div class="cmp-cell cmp-cell-action" data-pid="dog-orthopedic-bed"><a class="cmp-btn cmp-btn--view" href="reviews.html?from=compare#dog-orthopedic-bed">View Product</a><a class="cmp-btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check on Amazon</a></div><div class="cmp-cell cmp-cell-action" data-pid="cat-stainless-fountain"><a class="cmp-btn cmp-btn--view" href="reviews.html?from=compare#cat-stainless-fountain">View Product</a><a class="cmp-btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check on Amazon</a></div><div class="cmp-cell cmp-cell-action" data-pid="dog-no-pull-harness"><a class="cmp-btn cmp-btn--view" href="reviews.html?from=compare#dog-no-pull-harness">View Product</a><a class="cmp-btn" href="#" target="_blank" rel="nofollow sponsored noopener">Check on Amazon</a></div></div></div><div class="cmp-verdict"><h3>Our Verdict</h3><ul class="clean-list"><li>Choose the Orthopedic Bolster Dog Bed if your dog is older or large and needs joint support while resting.</li><li>Choose the Stainless Steel Cat Fountain if your cat ignores still water bowls.</li><li>Choose the No-Pull Harness if you walk your dog daily and want more control on the leash.</li></ul></div><details class="cmp-more"><summary>Pros &amp; Cons: Orthopedic Memory Foam Bolster Dog Bed</summary><div class="two-col-grid"><div class="pros-box"><h3>Strengths (Pros)</h3><ul class="clean-list"><li>Thick high-density foam holds its shape over time</li><li>Removable zippered cover is easy to wash</li></ul></div><div class="cons-box"><h3>Things to Keep in Mind (Cons)</h3><ul class="clean-list"><li>Takes a full day to expand after unboxing</li><li>Not designed for heavy chewers</li></ul></div></div></details><details class="cmp-more"><summary>Pros &amp; Cons: Ultra-Quiet Stainless Steel Cat Water Fountain</summary><div class="two-col-grid"><div class="pros-box"><h3>Strengths (Pros)</h3><ul class="clean-list"><li>Stainless steel surface is easy to sanitize</li><li>Quiet pump runs smoothly in bedrooms or living rooms</li></ul></div><div class="cons-box"><h3>Things to Keep in Mind (Cons)</h3><ul class="clean-list"><li>Requires a nearby outlet for the power cord</li><li>Replacement filters are needed monthly</li></ul></div></div></details><details class="cmp-more"><summary>Pros &amp; Cons: Reflective No-Pull Padded Dog Harness &amp; Leash Set</summary><div class="two-col-grid"><div class="pros-box"><h3>Strengths (Pros)</h3><ul class="clean-list"><li>Soft chest padding prevents chafing on long walks</li><li>Bright reflective trim boosts low-light visibility</li></ul></div><div class="cons-box"><h3>Things to Keep in Mind (Cons)</h3><ul class="clean-list"><li>Requires measuring your dog&#39;s chest girth before ordering</li><li>Not chew-proof if left on unsupervised</li></ul></div></div></details></article></div>
+        
+      </div>
+    </section>
+  </main>
+
+  <p class="disclosure-strip">As an Amazon Associate I earn from qualifying purchases, at no extra cost to you.</p>
+
+  <button type="button" id="more-panel-btn" class="fab-more" aria-label="Open About Us and site links" aria-expanded="false" aria-controls="bottom-sheet">&#8942;</button>
+  <div id="sheet-overlay" class="sheet-overlay"></div>
+  <aside id="bottom-sheet" class="bottom-sheet" aria-hidden="true" aria-label="About Us and Footer Links">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-top">
+      <div class="sheet-brand">
+        <img src="images/logo.png" alt="" width="34" height="34" />
+        <span>Paw <span class="sheet-brand-accent">Pickings</span></span>
+      </div>
+      <button type="button" id="sheet-close-btn" class="sheet-close" aria-label="Close panel">&times;</button>
+    </div>
+    <div class="sheet-about">
+      <h2>About Us</h2>
+      <p>Paw Pickings is a pet product research and review brand. We analyze manufacturer claims, customer reviews and published data to create honest reviews, comparisons and buying guides for dogs and cats.</p>
+      <a href="about.html" class="btn-outline">Learn More</a>
+    </div>
+    <nav class="sheet-links" aria-label="Footer navigation">
+      <a href="privacy-policy.html">Privacy Policy</a>
+      <a href="affiliate-disclosure.html">Affiliate Disclosure</a>
+      <a href="terms.html">Terms</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <p class="sheet-copyright">&copy; 2026 Paw Pickings. All rights reserved.</p>
+  </aside>
+
+  <script src="js/products.js"></script>
+    <script src="js/compare-data.js"></script>
+  <script src="js/compare.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
